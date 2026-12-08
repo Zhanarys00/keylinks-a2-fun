@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fun English Learning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful study companion for A2 students — clear rules, quick wins
+   IDEA: a board game — rules and words are squares you collect, games move you forward
+   PICTURE: open textbook with Grammar and Words tabs, speech bubbles and dice
+   COLOUR and TYPE: sunny yellow, deep blue ink, coral accent; Baloo 2 + Nunito
+   LAYOUT: hero, grammar tabs + rule card, vocabulary topics + cards, games band, irregular verbs */
+:root{color-scheme:light dark;--bg:light-dark(#fff8e1,#101a3d);--sun:light-dark(#ffd23f,#2a3a8f);--blue:light-dark(#1d3fbb,#9fb4ff);--deep:light-dark(#14286f,#0a1230);--coral:#ff5a5f;--mint:#2ec4a6;--ink:light-dark(#14205a,#eef1ff);--card:light-dark(#ffffff,#1a2658);--soft:light-dark(#4f5886,#b7bfe6);--line:light-dark(#f0e2a8,#2c3a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.5vw,48px)}h3{font-size:22px}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:19px;color:var(--soft);max-width:62ch;margin:10px 0 0}
+button,input{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--coral);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 5px 0 #c63c41}
+.btn.alt{background:var(--card);color:var(--blue);box-shadow:0 5px 0 var(--blue)}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--blue);background:var(--card);color:var(--blue);font-weight:800}
+.chip[aria-selected=true]{background:var(--blue);color:#fff}
+:root[data-theme=dark] .chip[aria-selected=true]{color:#0a1230}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:12px max(5vw,16px)}
+nav b{font-family:"Baloo 2";font-size:22px;margin-right:auto}nav b span{color:#ffd23f}
+nav a{color:#dfe5ff;text-decoration:none;font-weight:700;padding:8px 2px}nav a:hover{color:#fff;text-decoration:underline}
+.score{background:#ffd23f;color:#14286f;border-radius:999px;padding:4px 12px;font-weight:800;font-size:15px;white-space:nowrap}
+</style>
+<nav><div class="wrap"><b>Key Links <span>A2</span> Fun</b><a href="#grammar">Grammar</a><a href="#words">Words</a><a href="#listen">Listening</a><a href="#play">Play</a><a href="#verbs">Irregular verbs</a><a href="#rating">Profile</a><span class="score" id="stars">★ 0</span></div></nav>
+
+<style>
+.hero{background:var(--sun)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,5.6vw,68px);color:var(--deep)}
+:root[data-theme=dark] .hero h1{color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero h1{color:#fff}}
+.hero p{font-size:19px;max-width:48ch;margin:18px 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.note{font-size:14px;margin-top:18px;opacity:.8}
+.art{width:100%;height:auto;display:block}
+.bob{animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-9px)}}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="hero band"><div class="wrap">
+  <div>
+    <h1>Learn A2 grammar and words — the fun way</h1>
+    <p>Clear rules with examples, topic words with Kazakh translations, and games to practise them. Every right answer gives you a star.</p>
+    <div class="cta"><a class="btn" href="#grammar">Start with grammar</a><a class="btn alt" href="#play">Play a game</a></div>
+    <p class="note">Made to go with the Key Links A2 Student's Book. Topics follow the usual A2 programme.</p>
+  </div>
+  <svg class="art" viewBox="0 0 560 420" role="img" aria-label="An open textbook with Grammar and Words tabs, a speech bubble and a dice">
+    <defs><filter id="sh"><feDropShadow dx="0" dy="9" stdDeviation="0" flood-color="#14286f" flood-opacity=".25"/></filter>
+    <linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".92" stop-color="#eef1ff"/><stop offset="1" stop-color="#d6ddff"/></linearGradient>
+    <linearGradient id="pg2" x1="1" x2="0"><stop offset="0" stop-color="#fff"/><stop offset=".92" stop-color="#eef1ff"/><stop offset="1" stop-color="#d6ddff"/></linearGradient></defs>
+    <ellipse cx="280" cy="372" rx="230" ry="24" fill="#14286f" opacity=".16"/>
+    <g filter="url(#sh)">
+      <path d="M60 130 Q170 100 280 140 L280 360 Q170 322 60 350z" fill="#1d3fbb"/>
+      <path d="M500 130 Q390 100 280 140 L280 360 Q390 322 500 350z" fill="#1d3fbb"/>
+      <path d="M72 120 Q175 92 276 132 L276 346 Q175 310 72 336z" fill="url(#pg)"/>
+      <path d="M488 120 Q385 92 284 132 L284 346 Q385 310 488 336z" fill="url(#pg2)"/>
+    </g>
+    <rect x="94" y="78" width="96" height="44" rx="10" fill="#ff5a5f"/><text x="142" y="107" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="20" fill="#fff">Grammar</text>
+    <rect x="370" y="78" width="86" height="44" rx="10" fill="#2ec4a6"/><text x="413" y="107" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="20" fill="#fff">Words</text>
+    <g font-family="Baloo 2" font-weight="800">
+      <text x="100" y="170" font-size="24" fill="#1d3fbb">I play</text>
+      <text x="100" y="204" font-size="24" fill="#1d3fbb">I'm playing</text>
+      <text x="100" y="238" font-size="24" fill="#ff5a5f">I played</text>
+      <text x="100" y="272" font-size="24" fill="#1d3fbb">I've played</text>
+      <text x="312" y="170" font-size="22" fill="#14286f">library</text><text x="410" y="170" font-size="18" fill="#2ec4a6">кітапхана</text>
+      <text x="312" y="204" font-size="22" fill="#14286f">brave</text><text x="410" y="204" font-size="18" fill="#2ec4a6">батыл</text>
+      <text x="312" y="238" font-size="22" fill="#14286f">ticket</text><text x="410" y="238" font-size="18" fill="#2ec4a6">билет</text>
+      <text x="312" y="272" font-size="22" fill="#14286f">windy</text><text x="410" y="272" font-size="18" fill="#2ec4a6">желді</text>
+    </g>
+    <g class="bob"><path d="M210 6 h140 a22 22 0 0 1 22 22 v32 a22 22 0 0 1 -22 22 h-56 l-22 22 v-22 h-62 a22 22 0 0 1 -22 -22 v-32 a22 22 0 0 1 22 -22z" fill="#fff" filter="url(#sh)"/>
+    <text x="280" y="58" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="30" fill="#1d3fbb">Let's go!</text></g>
+    <g transform="translate(510 330) rotate(14)" filter="url(#sh)"><rect x="-30" y="-30" width="60" height="60" rx="13" fill="#ff5a5f"/><circle cx="-12" cy="-12" r="5.5" fill="#fff"/><circle cx="0" cy="0" r="5.5" fill="#fff"/><circle cx="12" cy="12" r="5.5" fill="#fff"/></g>
+  </svg>
+</div></header>
+
+<style>
+.acc{display:grid;grid-template-columns:minmax(0,640px);gap:24px}
+.panel{background:var(--card);border:2px solid var(--blue);border-radius:26px;box-shadow:0 7px 0 var(--blue);padding:clamp(20px,3vw,32px)}
+.panel h3{font-size:clamp(26px,3vw,34px);color:var(--blue)}
+.panel p{color:var(--soft);margin:10px 0 0}
+.sf{display:grid;gap:10px;margin-top:16px}
+.sf label{font-weight:800}
+.sf input{min-height:50px;border-radius:14px;border:2px solid var(--line);padding:0 16px;background:var(--bg);color:var(--ink);font-size:16px}
+.big{font:800 clamp(44px,6vw,64px)/1 "Baloo 2";color:var(--coral);margin-top:14px}
+.status{margin-top:14px;font-weight:700;min-height:24px}
+.lb{list-style:none;padding:0;margin:16px 0 0;counter-reset:r}
+.lb li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 6px;border-bottom:2px solid var(--line);counter-increment:r}
+.lb li::before{content:counter(r);font:800 22px "Baloo 2";color:var(--blue);text-align:center}
+.lb li:nth-child(-n+3)::before{color:#fff;background:var(--coral);border-radius:50%;width:36px;height:36px;line-height:38px;justify-self:center}
+.lb .n{font-weight:800;overflow-wrap:anywhere}.lb .s{font:800 20px "Baloo 2";color:var(--coral);white-space:nowrap}
+.lb li.me{background:var(--sun);border-radius:12px}
+.link{background:none;border:0;color:var(--blue);font-weight:800;text-decoration:underline;padding:8px 0;min-height:44px}
+@media(max-width:820px){.acc{grid-template-columns:1fr}}
+</style>
+<section id="rating" class="band"><div class="wrap acc">
+  <div class="panel" id="acc"><h3>Your account</h3><p>Loading your account…</p></div>
+</div></section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 22px}
+.rule{background:var(--card);border:2px solid var(--blue);border-radius:26px;box-shadow:0 7px 0 var(--blue);padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px}
+.rule h3{font-size:clamp(28px,3.4vw,38px);color:var(--blue)}
+.kz{background:var(--bg);border-left:5px solid var(--mint);border-radius:10px;padding:10px 14px;margin:14px 0}
+.rule ul{margin:8px 0 0;padding-left:20px}.rule li{margin:4px 0}
+.lbl{font-weight:800;margin-top:16px;display:block;color:var(--coral)}
+.form{width:100%;border-collapse:collapse;margin-top:6px}
+.form td{padding:9px 10px;border-bottom:2px solid var(--line);vertical-align:top}
+.form td:first-child{font-weight:800;width:6.5em;color:var(--blue)}
+.ex{font-style:italic}
+.sig{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.sig span{background:var(--sun);border-radius:8px;padding:2px 10px;font-weight:700;font-size:15px}
+.try{background:var(--bg);border-radius:18px;padding:16px;margin-top:18px}
+.try p{margin:0 0 10px;font-weight:800}
+.tryo{display:flex;flex-wrap:wrap;gap:8px}
+.tb{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--blue);background:var(--card);color:var(--ink);font-weight:700}
+.tb.ok{background:var(--mint);border-color:var(--mint);color:#fff}.tb.no{background:var(--coral);border-color:var(--coral);color:#fff}
+.fb{min-height:24px;margin:10px 0 0;font-weight:700}
+@media(max-width:820px){.rule{grid-template-columns:1fr}}
+</style>
+<section id="grammar" class="band"><div class="wrap">
+  <h2>Grammar rules, one at a time</h2>
+  <p class="lead">Pick a rule. Read when to use it, how to build it, then answer the mini-question to earn a star.</p>
+  <div class="tabs" id="gtabs" role="tablist"></div>
+  <article class="rule" id="rule" aria-live="polite"></article>
+</div></section>
+
+<style>
+.words{background:var(--card)}
+.wg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.w{border:0;border-radius:18px;padding:16px;text-align:left;background:var(--bg);color:var(--ink);min-height:96px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 4px 0 var(--line)}
+.w b{font:800 24px/1.1 "Baloo 2";color:var(--blue)}
+.w span{color:var(--soft);font-size:15px}
+.w .k{color:var(--mint);font-weight:800;font-size:17px}
+.w.hide .k{filter:blur(6px)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+@media(max-width:900px){.wg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.wg{grid-template-columns:1fr}}
+</style>
+<section id="words" class="band words"><div class="wrap">
+  <h2>Topic words with Kazakh translations</h2>
+  <p class="lead">14 topics, more than 270 words. Tap a card to hear the word. Turn on test mode to hide the translations and check yourself.</p>
+  <div class="tabs" id="wtabs" role="tablist"></div>
+  <div class="tools"><input class="search" id="wsr" type="search" placeholder="Search all words… / Іздеу…" aria-label="Search words" style="margin:0"><button class="chip" id="hideK" aria-pressed="false">Test mode: off</button><button class="chip" id="say">Listen to a random word</button><span id="wcount" style="color:var(--soft);font-weight:700"></span></div>
+  <div class="wg" id="wg"></div>
+</div></section>
+
+<style>
+.listen{background:var(--sun)}
+.lg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.lc{background:var(--card);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 0 var(--deep)}
+.lc h3{color:var(--blue)}
+.lc p{margin:0;color:var(--soft)}
+.lsel{min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px}
+.play-b{min-height:56px;border-radius:18px;border:0;background:var(--blue);color:#fff;font:800 20px "Baloo 2";display:flex;align-items:center;justify-content:center;gap:10px}
+:root[data-theme=dark] .play-b{color:#0a1230}
+.play-b svg{width:22px;height:22px}
+.now{font:800 clamp(30px,4vw,42px)/1.1 "Baloo 2";color:var(--coral);min-height:46px;overflow-wrap:anywhere}
+.lopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lo{min-height:48px;border-radius:12px;border:2px solid var(--blue);background:var(--card);color:var(--ink);font-weight:700;padding:6px}
+.lo.ok{background:var(--mint);border-color:var(--mint);color:#fff}.lo.no{background:var(--coral);border-color:var(--coral);color:#fff}
+.din{min-height:50px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font-size:18px}
+.lfb{min-height:24px;font-weight:800;margin:0}
+.tasks{margin-top:26px;background:var(--card);border-radius:26px;padding:clamp(20px,3vw,32px);box-shadow:0 6px 0 var(--deep)}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:18px}
+.tr{background:var(--bg);border-radius:16px;padding:14px 16px;margin-top:12px}
+.tr p{margin:6px 0}.tr b{color:var(--blue)}.tr p.on{background:var(--sun);border-radius:8px}
+.qb{margin-bottom:16px}.qb p{font-weight:800;margin:0 0 8px}
+.qb .lopts{grid-template-columns:1fr}
+.lo{text-align:left;padding:8px 14px}
+.stopb{position:fixed;right:16px;bottom:16px;z-index:9;display:none;min-height:52px;padding:0 22px;border-radius:999px;border:0;background:var(--coral);color:#fff;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.stopb.on{display:inline-flex;align-items:center}
+@media(max-width:1000px){.lg{grid-template-columns:1fr 1fr}}@media(max-width:820px){.trow{grid-template-columns:1fr}}@media(max-width:640px){.lg{grid-template-columns:1fr}}
+</style>
+<section id="listen" class="band listen"><div class="wrap">
+  <h2>Listening: hear it, learn it</h2>
+  <p class="lead" style="color:inherit;opacity:.85">Listen to the words, guess what you hear, write it down — then try a real listening task with questions.</p>
+  <div class="lg">
+    <div class="lc"><h3>Listen and learn</h3><p>Choose a topic. Each word is read twice — repeat it out loud.</p>
+      <select class="lsel" id="ltopic" aria-label="Topic"></select>
+      <div class="now" id="lnow" aria-live="polite"></div><p id="lkz" style="color:var(--mint);font-weight:800;min-height:24px"></p>
+      <button class="play-b" id="lplay"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg>Play all words</button>
+      <label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" id="lslow" style="width:22px;height:22px"> Slow speed</label></div>
+    <div class="lc"><h3>Hear and choose</h3><p>Listen to the word and choose its Kazakh meaning.</p>
+      <button class="play-b" id="hplay"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z M16 8a5 5 0 0 1 0 8 M19 5a9 9 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Play the word</button>
+      <div class="lopts" id="hopts"></div><p class="lfb" id="hfb"></p><button class="chip" id="hnext">Next word</button></div>
+    <div class="lc"><h3>Dictation</h3><p>Listen and write the word in English.</p>
+      <button class="play-b" id="dplay"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z M16 8a5 5 0 0 1 0 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Play the word</button>
+      <form id="dform" style="display:grid;gap:10px"><input class="din" id="din" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type what you hear" aria-label="Your answer"><button class="btn" type="submit">Check</button></form>
+      <p class="lfb" id="dfb"></p><button class="chip" id="dnext">Next word</button></div>
+  </div>
+  <div class="tasks">
+    <h3 style="font-size:clamp(26px,3vw,34px);color:var(--blue)">Listening tasks</h3>
+    <p style="color:var(--soft);margin:8px 0 0">Listen to the recording (you can play it twice), then answer the questions. Open the text only after you finish.</p>
+    <div class="tabs" id="ttabs" role="tablist" style="margin:18px 0 0"></div>
+    <div class="trow"><div><button class="play-b" id="tplay" style="width:100%"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg>Play the recording</button>
+      <details style="margin-top:14px"><summary style="font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center">Show the text</summary><div class="tr" id="ttext"></div></details></div>
+      <div id="tqs" aria-live="polite"></div></div>
+  </div>
+</div></section>
+<button class="stopb" id="stopb">Stop</button>
+
+<style>
+.play{background:var(--deep);color:#fff}.play .lead{color:#c9d2ff}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:32px}
+.game{background:#1d3fbb;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.game h3{color:#ffd23f}
+.meter{height:10px;background:#16308f;border-radius:9px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:#ffd23f;transition:width .3s}
+.q{font-size:19px;font-weight:800;margin:0}
+.opts{display:grid;gap:10px}
+.opt{min-height:48px;text-align:left;padding:10px 16px;border-radius:14px;border:2px solid #4a67d6;background:#16308f;color:#fff;font-weight:700}
+.opt.ok{background:var(--mint);border-color:var(--mint)}.opt.no{background:var(--coral);border-color:var(--coral)}
+.msg{min-height:26px;font-weight:700;margin:0;color:#dfe5ff}
+.hint{color:#c9d2ff;margin:0;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.sm{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;font-weight:800}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:56px}
+.tile{width:46px;height:52px;border-radius:12px;border:0;background:#ffd23f;color:#14286f;font:800 24px "Baloo 2";box-shadow:0 4px 0 #c99f12}
+.tile[disabled]{opacity:.25}
+.slot{min-height:56px;border-radius:14px;border:2px dashed #7d95ef;display:flex;align-items:center;padding:0 12px;font:800 26px "Baloo 2";letter-spacing:4px;overflow-wrap:anywhere}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pb{min-height:48px;border-radius:12px;border:2px solid #4a67d6;background:#16308f;color:#fff;font-weight:700;padding:6px 10px}
+.pb.sel{border-color:#ffd23f;background:#2a48c9}.pb.done{background:var(--mint);border-color:var(--mint);opacity:.6}.pb.bad{background:var(--coral);border-color:var(--coral)}
+@media(max-width:1000px){.games{grid-template-columns:1fr 1fr}}@media(max-width:680px){.games{grid-template-columns:1fr}}
+</style>
+<section id="play" class="band play"><div class="wrap">
+  <h2>Play and practise</h2>
+  <p class="lead">A grammar quiz, a word scramble and a matching game — all using the rules and words above.</p>
+  <div class="games">
+    <div class="game"><h3>Grammar quiz</h3><div class="meter"><i id="qm"></i></div><p class="q" id="qq"></p><div class="opts" id="qo"></div><p class="msg" id="qs"></p></div>
+    <div class="game"><h3>Word scramble</h3><p class="hint" id="sh"></p><div class="slot" id="ss" aria-live="polite"></div><div class="tiles" id="st"></div><div class="row"><button class="sm" id="sc">Clear</button><button class="sm" id="sn">New word</button></div><p class="msg" id="sm"></p></div>
+    <div class="game"><h3>Match English and Kazakh</h3><p class="hint">Tap an English word, then its translation.</p><div class="pairs" id="mp"></div><div class="row"><button class="sm" id="mn">New set</button></div><p class="msg" id="mm"></p></div>
+  </div>
+</div></section>
+
+<style>
+.vt{width:100%;border-collapse:collapse;margin-top:20px;background:var(--card);border-radius:18px;overflow:hidden}
+.vt th,.vt td{padding:11px 14px;text-align:left;border-bottom:2px solid var(--line)}
+.vt th{background:var(--blue);color:#fff;font-family:"Baloo 2";font-size:19px}
+:root[data-theme=dark] .vt th{color:#0a1230}
+.vt td:nth-child(2),.vt td:nth-child(3){font-weight:800;color:var(--coral)}
+.search{min-height:48px;width:min(100%,380px);border-radius:999px;border:2px solid var(--blue);padding:0 18px;background:var(--card);color:var(--ink);font-size:16px;margin-top:22px}
+.empty{padding:16px;color:var(--soft)}
+</style>
+<section id="verbs" class="band"><div class="wrap">
+  <h2>Irregular verbs you need at A2</h2>
+  <p class="lead">Use the past simple column for “yesterday” sentences and the past participle for the present perfect.</p>
+  <input class="search" id="vs" type="search" placeholder="Search a verb…" aria-label="Search irregular verbs">
+  <div class="scroll"><table class="vt stack"><thead><tr><th>Verb</th><th>Past simple</th><th>Past participle</th><th>Қазақша</th></tr></thead><tbody id="vb"></tbody></table></div>
+</div></section>
+
+<style>
+footer{background:var(--deep);color:#c9d2ff;text-align:center;padding:28px 16px;font-size:15px}
+footer b{color:#fff;font-family:"Baloo 2";font-size:20px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-weight:700}}
+</style>
+<footer><b>Key Links A2 Fun</b><br>A study helper for A2 students. Not an official MM Publications resource.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let stars=store.get('kl-stars',0),acct=null,ref=null,saving=false,dirty=false,saveT=0,canSave=true;
+const showStars=()=>{$('stars').textContent=(acct?acct.name+' · ':'')+'★ '+stars;const b=$('mystars');if(b)b.textContent='★ '+stars};
+const save=async()=>{
+ if(!ref||!acct||!canSave)return;if(saving){dirty=true;return}
+ saving=true;dirty=false;
+ try{await ref.update({stars,updated:Date.now()})}catch(e){if(e&&e.code==='invalid_argument'){canSave=false;setStatus('Your stars can\u2019t be saved: ask your teacher for Contributor access.')}}
+ saving=false;if(dirty)save();
+};
+const star=()=>{stars++;store.set('kl-stars',stars);showStars();clearTimeout(saveT);saveT=setTimeout(save,1200)};
+const setStatus=t=>{const e=$('accst');if(e)e.textContent=t};
+showStars();
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const ttsP=(window.claude&&window.claude.use?window.claude.use('tts'):Promise.resolve(null)).catch(()=>null);
+let ttsOff=false,lineCb=null,speaking=false;
+const setSpeaking=v=>{speaking=v;$('stopb').classList.toggle('on',v)};
+ttsP.then(t=>{if(!t)return;t.onState(e=>setSpeaking(e.state!=='idle'));t.onLine(e=>{if(lineCb)lineCb(e.id)})});
+const speak=async(lines,rate=1,onLine=null)=>{
+ if(typeof lines==='string')lines=[{text:lines,id:'0'}];
+ lineCb=onLine;
+ const t=await ttsP;
+ if(t){if(ttsOff)return;try{await t.speak(lines.map(l=>({text:l.text,voice:l.voice||'buttery',id:l.id,language:'en'})),{rate})}catch(e){if(e&&e.code==='not_granted'){ttsOff=true}}return}
+ if(!window.speechSynthesis)return;
+ try{speechSynthesis.cancel();
+  return await new Promise(res=>{lines.forEach((l,i)=>{const u=new SpeechSynthesisUtterance(l.text);u.lang='en-GB';u.rate=rate*.95;u.pitch=l.voice==='airy'?1.25:l.voice==='rounded'?.85:1;
+   u.onstart=()=>{setSpeaking(true);if(lineCb)lineCb(l.id)};if(i===lines.length-1){u.onend=u.onerror=()=>{setSpeaking(false);res()}}speechSynthesis.speak(u)})})}catch(e){setSpeaking(false)}
+};
+const stopSpeak=async()=>{const t=await ttsP;if(t){try{await t.stop()}catch(e){}}if(window.speechSynthesis)speechSynthesis.cancel();setSpeaking(false)};
+$('stopb').onclick=stopSpeak;
+
+const G=[
+ {t:"Present simple",kz:"Үнемі, әдетте болатын іс-әрекет пен жалпы ақиқатты айтамыз.",use:["Habits and routines","Facts and things that are always true","Timetables"],form:[["+","I/you/we/they play · he/she/it plays"],["−","I don't play · she doesn't play"],["?","Do you play? · Does he play?"]],ex:["She gets up at 7 every day.","Water boils at 100°C."],sig:["always","usually","often","sometimes","never","every day"],q:["My brother ___ football on Saturdays.",["play","plays","is playing"],1]},
+ {t:"Present continuous",kz:"Дәл қазір болып жатқан іс-әрекетті және уақытша жағдайды айтамыз.",use:["Actions happening now","Temporary situations","Fixed plans for the near future"],form:[["+","I am / he is / they are + verb-ing"],["−","I'm not reading · she isn't reading"],["?","Are you reading? · Is he reading?"]],ex:["Look! It's raining.","We're visiting Grandma tomorrow."],sig:["now","at the moment","Look!","Listen!","today"],q:["Be quiet! The baby ___ .",["sleeps","is sleeping","slept"],1]},
+ {t:"Past simple",kz:"Өткен шақта болып, аяқталған іс-әрекетті айтамыз.",use:["Finished actions in the past","A list of past events, one after another"],form:[["+","Regular: play → played · Irregular: go → went"],["−","I didn't go (didn't + verb)"],["?","Did you go? — Yes, I did."]],ex:["We visited the museum last week.","I saw a great film yesterday."],sig:["yesterday","last week","ago","in 2020","when I was"],q:["We ___ to the cinema last night.",["go","went","have gone"],1]},
+ {t:"Past continuous",kz:"Өткенде белгілі бір сәтте созылып жатқан іс-әрекетті айтамыз.",use:["An action in progress at a time in the past","A longer action interrupted by a short one"],form:[["+","I/he/she was · we/you/they were + verb-ing"],["−","I wasn't watching"],["?","Were you watching?"]],ex:["I was doing my homework at 8 pm.","She was walking home when it started to rain."],sig:["while","when","at 5 o'clock yesterday"],q:["I ___ TV when the phone rang.",["watched","was watching","am watching"],1]},
+ {t:"Present perfect",kz:"Өткенде болған, бірақ қазірге байланысы бар тәжірибені немесе нәтижені айтамыз.",use:["Life experience (ever / never)","Recent actions with a result now","With just, already, yet"],form:[["+","I have / she has + past participle"],["−","I haven't finished yet"],["?","Have you ever been to Almaty?"]],ex:["I have never flown on a plane.","She has just finished her homework."],sig:["ever","never","just","already","yet","for","since"],q:["Have you ever ___ sushi?",["eat","ate","eaten"],2]},
+ {t:"Future: will and going to",kz:"«going to» — алдын ала жоспар, «will» — дәл қазір шешім немесе болжам.",use:["going to: plans and intentions","going to: predictions from what we see","will: quick decisions, promises, predictions"],form:[["going to","I'm going to study tonight."],["will","I'll help you! · It will be sunny."],["−","I'm not going to · I won't (will not)"]],ex:["Look at the clouds! It's going to rain.","I'm tired. I think I'll go to bed."],sig:["tomorrow","next week","soon","I think","probably"],q:["The phone is ringing. — I ___ answer it!",["will","am going to","answer"],0]},
+ {t:"Comparatives and superlatives",kz:"Екі нәрсені салыстыру (-er / more) және ең жоғарғы дәрежені айту (the -est / the most).",use:["Comparative: compare two things + than","Superlative: the top one in a group"],form:[["short","tall → taller → the tallest"],["-y","happy → happier → the happiest"],["long","interesting → more interesting → the most interesting"],["irregular","good → better → the best · bad → worse → the worst"]],ex:["My bag is heavier than yours.","This is the best day of my life!"],sig:["than","the","of all","in the class"],q:["Kazakhstan is ___ than Italy.",["big","bigger","the biggest"],1]},
+ {t:"Countable and uncountable",kz:"Санауға болатын (apple) және санауға болмайтын (water) зат есімдер; some/any, much/many.",use:["some in positive sentences","any in questions and negatives","many + countable · much + uncountable","a lot of + both"],form:[["countable","an apple · two apples · How many?"],["uncountable","water, bread, money · How much?"],["examples","some milk · any eggs? · not much time"]],ex:["There aren't any eggs in the fridge.","How much sugar do you need?"],sig:["some","any","much","many","a lot of","a few","a little"],q:["How ___ money have you got?",["many","much","a few"],1]},
+ {t:"Modals: can, must, have to, should",kz:"Мүмкіндік (can), міндет (must / have to), кеңес (should) білдіретін модаль етістіктер.",use:["can / can't: ability and permission","must / have to: obligation","mustn't: it is not allowed","should: advice"],form:[["form","modal + verb (no to): She can swim."],["have to","I have to · he has to · don't have to = not necessary"],["?","Can I go? · Should I tell her?"]],ex:["You mustn't use your phone in the exam.","You should drink more water."],sig:["ability","rules","advice"],q:["You look tired. You ___ go to bed early.",["should","mustn't","can't"],0]}
+];
+let gi=0;
+const gtabs=$('gtabs'),rule=$('rule');
+gtabs.innerHTML=G.map((g,i)=>`<button class="chip" role="tab" id="gt${i}" data-i="${i}">${esc(g.t)}</button>`).join('');
+const showRule=()=>{
+ const g=G[gi];
+ gtabs.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===gi));
+ rule.innerHTML=`<div><h3>${esc(g.t)}</h3><p class="kz">${esc(g.kz)}</p><span class="lbl">When do we use it?</span><ul>${g.use.map(u=>`<li>${esc(u)}</li>`).join('')}</ul><span class="lbl">Signal words</span><div class="sig">${g.sig.map(s=>`<span>${esc(s)}</span>`).join('')}</div></div>
+ <div><span class="lbl" style="margin-top:0">How to build it</span><table class="form">${g.form.map(f=>`<tr><td>${esc(f[0])}</td><td>${esc(f[1])}</td></tr>`).join('')}</table><span class="lbl">Examples</span>${g.ex.map(e=>`<p class="ex" style="margin:4px 0">${esc(e)}</p>`).join('')}
+ <div class="try"><p>Try it: ${esc(g.q[0])}</p><div class="tryo">${g.q[1].map((o,i)=>`<button class="tb" data-i="${i}">${esc(o)}</button>`).join('')}</div><p class="fb" id="gfb"></p></div></div>`;
+ rule.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{
+  const ok=+b.dataset.i===g.q[2];
+  rule.querySelectorAll('.tb').forEach(x=>{x.disabled=true;if(+x.dataset.i===g.q[2])x.classList.add('ok')});
+  if(!ok)b.classList.add('no');else star();
+  $('gfb').textContent=ok?'Correct! +1 star':'The answer is “'+g.q[1][g.q[2]]+'”. Read the rule again and try the next one.';
+ });
+};
+gtabs.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{gi=+b.dataset.i;showRule()});
+showRule();
+
+const W={
+ "People":[["friendly","ақжарқын"],["kind","мейірімді"],["clever","ақылды"],["shy","ұялшақ"],["hard-working","еңбекқор"],["lazy","жалқау"],["generous","жомарт"],["selfish","өзімшіл"],["polite","сыпайы"],["rude","дөрекі"],["honest","адал"],["patient","шыдамды"],["brave","батыл"],["cheerful","көңілді"],["funny","күлдіргі"],["tall","ұзын бойлы"],["short","аласа"],["curly hair","бұйра шаш"],["beard","сақал"],["grandparents","ата-әже"],["cousin","немере туыс"],["twins","егіздер"],["neighbour","көрші"]],
+ "Food":[["vegetables","көкөністер"],["fruit","жеміс"],["bread","нан"],["cheese","ірімшік"],["butter","сары май"],["meat","ет"],["chicken","тауық еті"],["rice","күріш"],["soup","сорпа"],["salad","салат"],["delicious","дәмді"],["recipe","рецепт"],["boil","қайнату"],["fry","қуыру"],["bake","пеште пісіру"],["bottle","бөтелке"],["knife","пышақ"],["fork","шанышқы"],["spoon","қасық"],["hungry","аш"],["thirsty","шөлдеген"],["menu","мәзір"],["bill","есепшот"]],
+ "Free time":[["hobby","хобби"],["swimming","жүзу"],["cycling","велосипед тебу"],["skiing","шаңғы тебу"],["skating","коньки тебу"],["climbing","өрмелеу"],["chess","шахмат"],["painting","сурет салу"],["team","команда"],["player","ойыншы"],["coach","жаттықтырушы"],["win","жеңу"],["lose","жеңілу"],["match","матч, жарыс"],["competition","байқау"],["gym","спортзал"],["collect","жинау"],["concert","концерт"],["camping","шатырда түнеу"]],
+ "Town":[["library","кітапхана"],["chemist's","дәріхана"],["museum","мұражай"],["hospital","аурухана"],["post office","пошта"],["police station","полиция бөлімі"],["bus stop","аялдама"],["park","саябақ"],["shopping centre","сауда орталығы"],["bridge","көпір"],["square","алаң"],["crossroads","қиылыс"],["traffic lights","бағдаршам"],["opposite","қарсы бетінде"],["next to","жанында"],["between","арасында"],["behind","артында"],["in front of","алдында"],["turn left","солға бұрылу"],["go straight on","тура жүру"]],
+ "Home":[["kitchen","ас үй"],["bedroom","жатын бөлме"],["living room","қонақ бөлме"],["bathroom","жуынатын бөлме"],["stairs","баспалдақ"],["wall","қабырға"],["ceiling","төбе"],["floor","еден"],["sofa","диван"],["armchair","кресло"],["wardrobe","киім шкафы"],["mirror","айна"],["shelf","сөре"],["fridge","тоңазытқыш"],["cooker","плита"],["curtains","перде"],["carpet","кілем"],["garden","бақ"],["balcony","балкон"]],
+ "Clothes":[["jacket","куртка"],["coat","пальто"],["trousers","шалбар"],["skirt","юбка"],["dress","көйлек"],["shirt","жейде"],["sweater","свитер"],["boots","етік"],["trainers","кроссовка"],["scarf","шарф"],["gloves","қолғап"],["hat","бас киім"],["size","өлшем"],["price","баға"],["expensive","қымбат"],["cheap","арзан"],["try on","киіп көру"],["sale","жеңілдік"],["customer","сатып алушы"],["cash","қолма-қол ақша"]],
+ "Travel":[["ticket","билет"],["return ticket","бару-қайту билеті"],["luggage","жүк"],["suitcase","чемодан"],["passport","төлқұжат"],["airport","әуежай"],["station","вокзал"],["platform","перрон"],["flight","рейс"],["departure","жөнелу"],["arrive","келу"],["delay","кешігу"],["journey","сапар"],["trip","саяхат"],["abroad","шетелде"],["map","карта"],["hotel","қонақүй"],["tourist","турист"],["sightseeing","көрікті жерлерді аралау"]],
+ "Weather":[["sunny","күн ашық"],["cloudy","бұлтты"],["rainy","жаңбырлы"],["snowy","қарлы"],["windy","желді"],["foggy","тұманды"],["storm","дауыл"],["temperature","температура"],["degree","градус"],["mountain","тау"],["hill","төбе"],["river","өзен"],["lake","көл"],["forest","орман"],["desert","шөл"],["island","арал"],["sea","теңіз"],["sky","аспан"],["wave","толқын"]],
+ "Animals":[["horse","жылқы"],["camel","түйе"],["sheep","қой"],["cow","сиыр"],["dog","ит"],["cat","мысық"],["rabbit","қоян"],["mouse","тышқан"],["wolf","қасқыр"],["fox","түлкі"],["bear","аю"],["tiger","жолбарыс"],["eagle","бүркіт"],["snake","жылан"],["fish","балық"],["insect","жәндік"],["wild","жабайы"],["pet","үй жануары"]],
+ "Health":[["head","бас"],["back","арқа"],["stomach","асқазан"],["throat","тамақ"],["tooth","тіс"],["arm","қол"],["leg","аяқ"],["finger","саусақ"],["headache","бас ауруы"],["stomachache","іш ауруы"],["a cold","тұмау"],["fever","қызу"],["cough","жөтел"],["medicine","дәрі"],["doctor","дәрігер"],["nurse","мейірбике"],["ill","ауру"],["healthy","сау"],["rest","демалу"],["hurt","ауырту"]],
+ "Jobs":[["teacher","мұғалім"],["dentist","тіс дәрігері"],["engineer","инженер"],["farmer","фермер"],["pilot","ұшқыш"],["driver","жүргізуші"],["cook","аспаз"],["shop assistant","сатушы"],["firefighter","өрт сөндіруші"],["police officer","полицей"],["journalist","журналист"],["scientist","ғалым"],["artist","суретші"],["mechanic","механик"],["vet","мал дәрігері"],["waiter","даяшы"],["builder","құрылысшы"],["office","кеңсе"],["salary","жалақы"]],
+ "School":[["subject","пән"],["timetable","сабақ кестесі"],["homework","үй тапсырмасы"],["exam","емтихан"],["pass an exam","емтиханнан өту"],["mark","баға"],["uniform","мектеп формасы"],["break","үзіліс"],["classroom","сынып"],["notebook","дәптер"],["ruler","сызғыш"],["rubber","өшіргіш"],["dictionary","сөздік"],["maths","математика"],["history","тарих"],["geography","география"],["biology","биология"],["PE","дене шынықтыру"],["art","бейнелеу өнері"]],
+ "Technology":[["screen","экран"],["laptop","ноутбук"],["tablet","планшет"],["keyboard","пернетақта"],["printer","принтер"],["battery","батарея"],["charge","зарядтау"],["download","жүктеп алу"],["upload","жүктеп салу"],["password","құпиясөз"],["message","хабарлама"],["email","электрондық хат"],["website","веб-сайт"],["app","қосымша"],["search","іздеу"],["online","желіде"],["video","бейне"]],
+ "Feelings":[["happy","бақытты"],["sad","мұңды"],["angry","ашулы"],["tired","шаршаған"],["bored","зеріккен"],["excited","толқыған"],["worried","алаңдаған"],["scared","қорыққан"],["surprised","таңғалған"],["proud","мақтан тұтатын"],["nervous","қобалжыған"],["lonely","жалғыз"],["calm","сабырлы"],["relaxed","демалған"]]
+};
+let wt=Object.keys(W)[0],hideK=false,wq='';
+const wtabs=$('wtabs'),wg=$('wg');
+const total=Object.values(W).flat().length;
+const drawTabs=()=>{wtabs.innerHTML=Object.keys(W).map(k=>`<button class="chip" role="tab" data-k="${esc(k)}" aria-selected="${k===wt&&!wq}">${esc(k)} · ${W[k].length}</button>`).join('');wtabs.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{wt=b.dataset.k;wq='';$('wsr').value='';drawTabs();drawWords()})};
+const drawWords=()=>{
+ const list=wq?Object.values(W).flat().filter(w=>(w[0]+' '+w[1]).toLowerCase().includes(wq)):W[wt];
+ $('wcount').textContent=wq?list.length+' found':total+' words in all';
+ if(!list.length){wg.innerHTML='<p class="empty" style="grid-column:1/-1">No words found.</p>';return}
+ wg.innerHTML=list.map(w=>`<button class="w${hideK?' hide':''}"><b>${esc(w[0])}</b><span class="k">${esc(w[1])}</span></button>`).join('');
+ wg.querySelectorAll('.w').forEach(b=>b.onclick=()=>{b.classList.toggle('hide');speak(b.querySelector('b').textContent)});
+};
+$('wsr').oninput=e=>{wq=e.target.value.trim().toLowerCase();drawTabs();drawWords()};
+$('hideK').onclick=e=>{hideK=!hideK;e.target.textContent='Test mode: '+(hideK?'on':'off');e.target.setAttribute('aria-pressed',hideK);drawWords()};
+$('say').onclick=()=>{const l=W[wt];speak(l[Math.floor(Math.random()*l.length)][0])};
+drawTabs();drawWords();
+const allWords=()=>Object.values(W).flat().filter(w=>/^[a-z' -]+$/i.test(w[0])&&w[1]!=='—');
+
+let quiz=[],qi=0,score=0;
+const qq=$('qq'),qo=$('qo'),qs=$('qs');
+const extra=[["She ___ (not) like coffee.",["don't","doesn't","isn't"],1],["___ you finish your project yesterday?",["Do","Did","Have"],1],["This is ___ film I have ever seen.",["the funniest","funnier","funny"],0],["There isn't ___ milk in the fridge.",["some","any","many"],1],["I have lived here ___ 2019.",["for","since","ago"],1],["They ___ dinner when I arrived.",["were having","had","have"],0]];
+const newQuiz=()=>{quiz=shuffle(G.map(g=>g.q).concat(extra)).slice(0,8);qi=0;score=0;showQ()};
+const showQ=()=>{
+ $('qm').style.width=(qi/quiz.length*100)+'%';
+ if(qi>=quiz.length){qq.textContent='Finished!';qs.textContent='You scored '+score+' out of '+quiz.length+'.';qo.innerHTML='<button class="opt" id="qr">Play again</button>';$('qr').onclick=newQuiz;return}
+ const q=quiz[qi];qq.textContent=(qi+1)+'. '+q[0];qs.textContent='';
+ qo.innerHTML=q[1].map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('');
+ qo.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  const ok=+b.dataset.i===q[2];if(ok){score++;star()}
+  qo.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===q[2])x.classList.add('ok')});
+  if(!ok)b.classList.add('no');
+  qs.textContent=ok?'Correct!':'Not quite — the answer is “'+q[1][q[2]]+'”.';
+  setTimeout(()=>{qi++;showQ()},1300);
+ });
+};
+newQuiz();
+
+let sw,letters=[],picked=[];
+const newScr=()=>{
+ const pool=allWords().filter(w=>/^[a-z]{4,9}$/i.test(w[0]));sw=pool[Math.floor(Math.random()*pool.length)];
+ const up=sw[0].toUpperCase();picked=[];$('sm').textContent='';
+ do{letters=shuffle(up.split(''))}while(letters.join('')===up);
+ $('sh').textContent='Қазақша: '+sw[1];drawScr();
+};
+const drawScr=()=>{
+ $('ss').textContent=picked.map(i=>letters[i]).join('')||' ';
+ $('st').innerHTML=letters.map((l,i)=>`<button class="tile" data-i="${i}" ${picked.includes(i)?'disabled':''}>${l}</button>`).join('');
+ $('st').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{picked.push(+b.dataset.i);drawScr();
+  if(picked.length===letters.length){const ok=picked.map(i=>letters[i]).join('')===sw[0].toUpperCase();$('sm').textContent=ok?'Well done! +1 star':'Almost! Press Clear and try again.';if(ok)star()}});
+};
+$('sc').onclick=()=>{picked=[];$('sm').textContent='';drawScr()};$('sn').onclick=newScr;newScr();
+
+let sel=null,left=0;
+const newMatch=()=>{
+ const set=shuffle(allWords()).slice(0,5);left=set.length;sel=null;$('mm').textContent='';
+ const en=set.map((w,i)=>({t:w[0],id:i,s:'e'})),kz=shuffle(set.map((w,i)=>({t:w[1],id:i,s:'k'})));
+ $('mp').innerHTML=en.map((e,i)=>`<button class="pb" data-id="${e.id}" data-s="e">${esc(e.t)}</button><button class="pb" data-id="${kz[i].id}" data-s="k">${esc(kz[i].t)}</button>`).join('');
+ $('mp').querySelectorAll('.pb').forEach(b=>b.onclick=()=>{
+  if(b.classList.contains('done'))return;
+  if(!sel||sel.dataset.s===b.dataset.s){if(sel)sel.classList.remove('sel');sel=b;b.classList.add('sel');return}
+  if(sel.dataset.id===b.dataset.id){[sel,b].forEach(x=>{x.classList.remove('sel');x.classList.add('done');x.disabled=true});left--;star();if(!left)$('mm').textContent='All matched! Great job.'}
+  else{const a=sel;[a,b].forEach(x=>x.classList.add('bad'));setTimeout(()=>[a,b].forEach(x=>x.classList.remove('bad','sel')),600)}
+  sel=null;
+ });
+};
+$('mn').onclick=newMatch;newMatch();
+
+const V=[["be","was / were","been","болу"],["become","became","become","болып қалу"],["begin","began","begun","бастау"],["break","broke","broken","сындыру"],["bring","brought","brought","әкелу"],["buy","bought","bought","сатып алу"],["catch","caught","caught","ұстау"],["choose","chose","chosen","таңдау"],["come","came","come","келу"],["do","did","done","істеу"],["drink","drank","drunk","ішу"],["drive","drove","driven","көлік жүргізу"],["eat","ate","eaten","жеу"],["fall","fell","fallen","құлау"],["feel","felt","felt","сезіну"],["find","found","found","табу"],["fly","flew","flown","ұшу"],["forget","forgot","forgotten","ұмыту"],["get","got","got","алу"],["give","gave","given","беру"],["go","went","gone / been","бару"],["have","had","had","ие болу"],["hear","heard","heard","есту"],["know","knew","known","білу"],["leave","left","left","кету"],["lose","lost","lost","жоғалту"],["make","made","made","жасау"],["meet","met","met","кездесу"],["pay","paid","paid","төлеу"],["put","put","put","қою"],["read","read","read","оқу"],["run","ran","run","жүгіру"],["say","said","said","айту"],["see","saw","seen","көру"],["send","sent","sent","жіберу"],["sing","sang","sung","ән айту"],["sit","sat","sat","отыру"],["sleep","slept","slept","ұйықтау"],["speak","spoke","spoken","сөйлеу"],["swim","swam","swum","жүзу"],["take","took","taken","алу"],["teach","taught","taught","үйрету"],["tell","told","told","айтып беру"],["think","thought","thought","ойлау"],["understand","understood","understood","түсіну"],["wear","wore","worn","кию"],["win","won","won","жеңу"],["write","wrote","written","жазу"]];
+const vb=$('vb');
+const drawV=f=>{const r=V.filter(v=>v.join(' ').toLowerCase().includes(f));vb.innerHTML=r.length?r.map(v=>`<tr>${v.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join(''):'<tr><td class="empty" colspan="4">No verb found.</td></tr>';
+ vb.querySelectorAll('tr').forEach(tr=>[...tr.cells].forEach((c,i)=>c.dataset.l=['Verb','Past simple','Past participle','Қазақша'][i]))};
+$('vs').oninput=e=>drawV(e.target.value.trim().toLowerCase());drawV('');
+const lt=$('ltopic');lt.innerHTML=Object.keys(W).map(k=>`<option>${esc(k)}</option>`).join('');
+let lplaying=false;
+$('lplay').onclick=async()=>{
+ if(lplaying){stopSpeak();return}
+ const list=W[lt.value];lplaying=true;$('lplay').lastChild.textContent='Stop';
+ await speak(list.map((w,i)=>({text:w[0]+'. '+w[0]+'.',id:String(i)})),$('lslow').checked?.75:1,id=>{const w=list[+id];if(w){$('lnow').textContent=w[0];$('lkz').textContent=w[1]}});
+ lplaying=false;$('lplay').lastChild.textContent='Play all words';
+};
+lt.onchange=()=>{$('lnow').textContent='';$('lkz').textContent=''};
+const pool=()=>allWords();
+let hw=null;
+const newHear=()=>{
+ const all=pool();hw=all[Math.floor(Math.random()*all.length)];
+ const opts=shuffle([hw].concat(shuffle(all.filter(w=>w[1]!==hw[1])).slice(0,3)));
+ $('hfb').textContent='Press play and listen.';
+ $('hopts').innerHTML=opts.map(o=>`<button class="lo" data-k="${esc(o[1])}">${esc(o[1])}</button>`).join('');
+ $('hopts').querySelectorAll('.lo').forEach(b=>b.onclick=()=>{
+  const ok=b.dataset.k===hw[1];$('hopts').querySelectorAll('.lo').forEach(x=>{x.disabled=true;if(x.dataset.k===hw[1])x.classList.add('ok')});
+  if(!ok)b.classList.add('no');else star();$('hfb').textContent=(ok?'Correct! ':'It was ')+'“'+hw[0]+'” — '+hw[1];
+ });
+};
+$('hplay').onclick=()=>speak(hw[0]);$('hnext').onclick=()=>{newHear();speak(hw[0])};newHear();
+let dw=null,dtries=0;
+const newDict=()=>{const all=pool().filter(w=>/^[a-z]+$/i.test(w[0]));dw=all[Math.floor(Math.random()*all.length)];dtries=0;$('din').value='';$('dfb').textContent='Press play and listen.'};
+$('dplay').onclick=()=>speak(dw[0],dtries>0?.75:1);
+$('dform').addEventListener('submit',e=>{e.preventDefault();const a=$('din').value.trim().toLowerCase();if(!a)return;
+ if(a===dw[0].toLowerCase()){$('dfb').textContent='Perfect spelling! +1 star ('+dw[1]+')';star();dtries=-99}
+ else if(dtries>=0){dtries++;$('dfb').textContent=dtries<2?'Not quite. Listen again (slower) and try once more. Hint: '+dw[1]:'The word was “'+dw[0]+'” ('+dw[1]+').';if(dtries>=2)dtries=-99}});
+$('dnext').onclick=()=>{newDict();speak(dw[0])};newDict();
+
+const T=[
+ {t:"At the station",lines:[["Aruzhan","Good morning. I'd like a return ticket to Almaty, please.","airy"],["Clerk","For today? The next train leaves at a quarter to eleven from platform three.","rounded"],["Aruzhan","How much is it?","airy"],["Clerk","A return ticket is twelve thousand tenge.","rounded"],["Aruzhan","Here you are. What time does it arrive?","airy"],["Clerk","It arrives at half past six in the evening. Have a good journey!","rounded"]],
+  q:[["Where does Aruzhan want to go?",["Astana","Almaty","Shymkent"],1],["Which platform does the train leave from?",["Platform 2","Platform 3","Platform 4"],1],["How much is the ticket?",["2,000 tenge","10,000 tenge","12,000 tenge"],2],["When does the train arrive?",["6:30 in the evening","10:45 in the morning","11:00 at night"],0]]},
+ {t:"My weekend",lines:[["Daniyar","Hi, I'm Daniyar. Last Saturday I went to the mountains with my cousin. The weather was sunny but very windy. We climbed for three hours and had lunch next to a beautiful lake. I took a lot of photos.","buttery"],["Daniyar","On Sunday I was tired, so I stayed at home. I did my homework and played chess with my grandfather. Next weekend we are going to visit the museum in the city centre.","buttery"]],
+  q:[["Who did Daniyar go to the mountains with?",["His cousin","His grandfather","His teacher"],0],["What was the weather like?",["Rainy and cold","Sunny but windy","Cloudy and foggy"],1],["What did he do on Sunday?",["He went swimming","He played chess with his grandfather","He visited a museum"],1],["What is he going to do next weekend?",["Go to the mountains","Visit the museum","Play football"],1]]},
+ {t:"At the doctor's",lines:[["Doctor","Hello, Madina. What's the matter?","rounded"],["Madina","I've got a headache and a sore throat. I feel very tired.","airy"],["Doctor","Have you got a fever?","rounded"],["Madina","Yes, a little. It started yesterday.","airy"],["Doctor","I think you've got a cold. You should stay in bed for two days and drink a lot of warm water. Take this medicine three times a day.","rounded"],["Madina","Can I go to school tomorrow?","airy"],["Doctor","No, you shouldn't. Rest first.","rounded"]],
+  q:[["What is Madina's problem?",["A stomachache","A headache and a sore throat","A broken arm"],1],["When did it start?",["Today","Yesterday","Last week"],1],["How long should she stay in bed?",["One day","Two days","A week"],1],["How often should she take the medicine?",["Once a day","Twice a day","Three times a day"],2]]}
+];
+let ti=0,tplays=0;
+const ttabs=$('ttabs');
+const drawTask=()=>{
+ const k=T[ti];tplays=0;$('tplay').lastChild.textContent='Play the recording';
+ ttabs.innerHTML=T.map((x,i)=>`<button class="chip" role="tab" data-i="${i}" aria-selected="${i===ti}">${i+1}. ${esc(x.t)}</button>`).join('');
+ ttabs.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{stopSpeak();ti=+b.dataset.i;drawTask()});
+ $('ttext').innerHTML=k.lines.map((l,i)=>`<p data-i="${i}"><b>${esc(l[0])}:</b> ${esc(l[1])}</p>`).join('');
+ $('tqs').innerHTML=k.q.map((q,qi)=>`<div class="qb"><p>${qi+1}. ${esc(q[0])}</p><div class="lopts">${q[1].map((o,oi)=>`<button class="lo" data-q="${qi}" data-o="${oi}">${esc(o)}</button>`).join('')}</div></div>`).join('')+'<p class="lfb" id="tres"></p>';
+ let done=0,right=0;
+ $('tqs').querySelectorAll('.lo').forEach(b=>b.onclick=()=>{
+  const q=k.q[+b.dataset.q],ok=+b.dataset.o===q[2];
+  b.parentElement.querySelectorAll('.lo').forEach(x=>{x.disabled=true;if(+x.dataset.o===q[2])x.classList.add('ok')});
+  if(!ok)b.classList.add('no');else{right++;star()}
+  if(++done===k.q.length)$('tres').textContent='You got '+right+' out of '+k.q.length+'. '+(right===k.q.length?'Excellent listening!':'Open the text and listen once more.');
+ });
+};
+$('tplay').onclick=async()=>{
+ if(speaking){stopSpeak();return}
+ tplays++;const k=T[ti];$('tplay').lastChild.textContent='Stop';
+ await speak(k.lines.map((l,i)=>({text:l[1],voice:l[2],id:String(i)})),1,id=>{$('ttext').querySelectorAll('p').forEach(p=>p.classList.toggle('on',p.dataset.i===id))});
+ $('ttext').querySelectorAll('p').forEach(p=>p.classList.remove('on'));
+ $('tplay').lastChild.textContent=tplays>=2?'Play again':'Play a second time';
+};
+drawTask();
+
+const accEl=$('acc'),lb={set innerHTML(v){}};
+const signupView=(msg)=>{
+ accEl.innerHTML=`<h3>${acct?'Change your name':'Sign up'}</h3><p>Write your name once. Your name and stars are saved on this device — next time you open the site in the same browser, you are signed in automatically.</p>
+ <form class="sf" id="sf"><label for="nm">Аты-жөні / Your name</label><input id="nm" maxlength="40" autocomplete="name" placeholder="e.g. Aruzhan Serikova" required><button class="btn" type="submit">${acct?'Save name':'Start learning'}</button>${acct?'<button class="link" type="button" id="cancel">Cancel</button>':''}</form><p class="status" id="accst">${esc(msg||'')}</p>`;
+ if(acct)$('nm').value=acct.name;
+ if(acct)$('cancel').onclick=welcomeView;
+ $('sf').addEventListener('submit',async e=>{e.preventDefault();const name=$('nm').value.trim().replace(/\s+/g,' ');
+  if(name.length<2){setStatus('Please write at least 2 letters.');return}
+  if(!ref){store.set('kl-name',name);acct={name};welcomeView();return}
+  setStatus('Saving…');
+  try{
+   if(acct){await ref.update({name,updated:Date.now()});acct={name};welcomeView()}
+   else{await ref.set({name,stars,joined:Date.now(),updated:Date.now()})}
+  }catch(err){setStatus(err&&err.code==='invalid_argument'?'You can view this page but not save. Ask your teacher to share it with Contributor access.':err&&err.code==='quota_exceeded'?'The class list is full.':'Could not save right now. Please try again.')}
+ });
+};
+const welcomeView=()=>{
+ accEl.innerHTML=`<h3></h3><p>Your progress is saved on this device. Every right answer in the games, grammar checks and listening tasks adds a star.</p><div class="big" id="mystars"></div><p class="status" id="accst"></p><button class="link" id="chg">Change name</button>`;
+ accEl.querySelector('h3').textContent='Welcome back, '+acct.name+'!';
+ $('chg').onclick=()=>signupView();showStars();
+};
+const offlineView=t=>{accEl.innerHTML=`<h3>Play as a guest</h3><p></p><div class="big" id="mystars"></div>`;accEl.querySelector('p').textContent=t;showStars();lb.innerHTML='<li><span class="n">The rating is not available here.</span><span></span></li>'};
+(async()=>{
+ const c=window.claude;
+ if(!c||!c.use){const n=store.get('kl-name',null);acct=n?{name:n}:null;if(acct)welcomeView();else signupView();return}
+ const [db,user]=await Promise.all([c.use('db'),c.use('user')]);
+ if(!db||!user){offlineView('Sign in to Claude to save your account and see the class rating. You can still play — stars stay in this browser.');return}
+ const id=await user.id();
+ if(!id){offlineView('Sign in to Claude to save your account. You can still play as a guest.');return}
+ let mayWrite=null;try{mayWrite=await user.can('data.write')}catch(e){}
+ ref=db.doc('players/'+id);
+ let first=true;const t=setTimeout(()=>{if(first)setStatus('Your account can’t be reached yet. Check your internet.')},10000);
+ ref.onSnapshot(snap=>{
+  if(snap.metadata.fromCache&&first&&!snap.exists)return;
+  clearTimeout(t);
+  const wasFirst=first;first=false;
+  if(snap.exists){const d=snap.data()||{};const nm=typeof d.name==='string'?d.name:'Student';const rs=Number(d.stars)||0;
+   const had=!!acct;acct={name:nm};if(rs>stars){stars=rs;store.set('kl-stars',stars)}
+   if(!had||wasFirst)welcomeView();else{const h=accEl.querySelector('h3');if(h&&$('chg'))h.textContent='Welcome back, '+nm+'!'}
+   if(stars>rs)save();showStars();
+  }else{acct=null;signupView(mayWrite===false?'You can play, but your teacher needs to give you Contributor access to save an account.':'')}
+ },err=>{clearTimeout(t);offlineView('Your account can’t be loaded right now. You can still play as a guest.')});
+ const lt=setTimeout(()=>{lb.innerHTML='<li><span class="n">The rating can’t be reached yet.</span><span></span></li>'},10000);
+ db.collection('players').orderBy('stars','desc').limit(50).onSnapshot(q=>{
+  if(q.metadata.fromCache&&q.empty)return;clearTimeout(lt);
+  if(q.empty){lb.innerHTML='<li><span class="n">No one has signed up yet. Be the first!</span><span></span></li>';return}
+  lb.innerHTML=q.docs.map(d=>{const v=d.data()||{};return `<li class="${d.id===id?'me':''}"><span class="n">${esc(typeof v.name==='string'?v.name:'Student')}</span><span class="s">★ ${esc(Number(v.stars)||0)}</span></li>`}).join('');
+ },()=>{clearTimeout(lt);lb.innerHTML='<li><span class="n">The rating can’t be loaded right now.</span><span></span></li>'});
+})();
+}
+</script>
+</body>
+</html>
